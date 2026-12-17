@@ -31,8 +31,8 @@ import org.gradle.kotlin.dsl.getByName
  */
 fun Project.setupJavaBuild() {
     val compileJava = tasks.getByName("compileJava", JavaCompile::class)
-    compileJava.sourceCompatibility = "11"
-    compileJava.targetCompatibility = "11"
+    compileJava.sourceCompatibility = "17"
+    compileJava.targetCompatibility = "17"
     compileJava.options.apply {
         compilerArgs.add("-Xlint:all")
         compilerArgs.add("-Werror")

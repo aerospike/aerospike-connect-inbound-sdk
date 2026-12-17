@@ -65,9 +65,8 @@ allprojects {
     group = "com.aerospike"
 
     // Common dependency versions.
-    extra["aerospikeClientVersion"] = "9.3.0"
-    extra["jacksonVersion"] = "2.22.1"
-    extra["jacksonAnnotationVersion"] = "2.21"
+    extra["aerospikeClientVersion"] = "10.5.0"
+    extra["jacksonAnnotationVersion"] = "2.23"
 
     dependencies {
         // Lombok for its @Generated annotation that jacoco ignores

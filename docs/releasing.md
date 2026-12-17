@@ -1,7 +1,7 @@
 # Releasing the SDK
 
 Work lands on `master` (squash-merge pull requests). `gradle.properties` holds
-the logical line version (for example, `1.4.5`); bump it on the feature branch
+the logical line version (for example, `2.0.0`); bump it on the feature branch
 that introduces the change.
 
 QE certifies `-N` bundles tagged on `master`. The shippable release is plain
@@ -12,13 +12,13 @@ a build, leave `master` as-is, land a fix, and tag a new N. Do not rewrite
 
 | Kind | Tag / bundle / Maven | From | Annotation |
 |------|----------------------|------|------------|
-| Dev try-out | `1.4.5-1` | any branch (stays in DEV) | `1.4.5` |
-| QE | `1.4.5-2` | `master` | `1.4.5` |
-| GA | `1.4.5` | same commit as highest `-N` on `master` | `1.4.5` |
+| Dev try-out | `2.0.0-1` | any branch (stays in DEV) | `2.0.0` |
+| QE | `2.0.0-2` | `master` | `2.0.0` |
+| GA | `2.0.0` | same commit as highest `-N` on `master` | `2.0.0` |
 
 A `-N` tag may be pushed from any branch, so a dev can get a DEV bundle without
-touching `master`. Pick an unused N yourself (`git tag 1.4.5-3 && git push
-origin 1.4.5-3`). **Promote SDK release bundle** is the gate: it requires the
+touching `master`. Pick an unused N yourself (`git tag 2.0.0-3 && git push
+origin 2.0.0-3`). **Promote SDK release bundle** is the gate: it requires the
 tag named after the bundle version to be on `master`, so a bundle built off a
 dev branch cannot go past DEV.
 
