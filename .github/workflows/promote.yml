@@ -3,7 +3,7 @@
 # USAGE:
 #   1. Run "Build SDK release to DEV" and confirm the bundle is in DEV
 #   2. Actions → "Promote SDK release bundle" → Run workflow
-#   3. Enter the exact bundle version (QE 1.4.5-1, or GA 1.4.5)
+#   3. Enter the exact bundle version (QE 2.0.0-1, or GA 2.0.0)
 #   4. Check TEST and/or STAGE. STAGE promotes TEST first unless the
 #      bundle is already on TEST.
 #
@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: JFrog release bundle version (QE 1.4.5-1, or GA 1.4.5)
+        description: JFrog release bundle version (QE 2.0.0-1, or GA 2.0.0)
         required: true
         type: string
       test:
@@ -68,7 +68,7 @@ jobs:
           set -euo pipefail
           if [[ ! "$BUNDLE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9]+)?$ ]]; then
             echo "Invalid bundle version: $BUNDLE_VERSION" >&2
-            echo "Use X.Y.Z-N for QE (for example, 1.4.5-1) or X.Y.Z for GA (for example, 1.4.5)." >&2
+            echo "Use X.Y.Z-N for QE (for example, 2.0.0-1) or X.Y.Z for GA (for example, 2.0.0)." >&2
             exit 1
           fi
 
@@ -161,7 +161,7 @@ jobs:
 
       - name: Promote to TEST
         if: steps.resolve.outputs.promote-test == 'true'
-        uses: aerospike/shared-workflows/.github/actions/promote-release-bundle@071324c3300969857d2aaca91f06f84bc0533d06 # main, includes shared-workflows#293
+        uses: aerospike/shared-workflows/.github/actions/promote-release-bundle@e70390d9ebb83dec81a97242688fde451225ab72 # main, includes v5.2.0
         with:
           bundle-name: ${{ env.BUNDLE_NAME }}
           version: ${{ inputs.version }}
@@ -170,7 +170,7 @@ jobs:
 
       - name: Promote to STAGE
         if: steps.resolve.outputs.promote-stage == 'true'
-        uses: aerospike/shared-workflows/.github/actions/promote-release-bundle@071324c3300969857d2aaca91f06f84bc0533d06 # main, includes shared-workflows#293
+        uses: aerospike/shared-workflows/.github/actions/promote-release-bundle@e70390d9ebb83dec81a97242688fde451225ab72 # main, includes v5.2.0
         with:
           bundle-name: ${{ env.BUNDLE_NAME }}
           version: ${{ inputs.version }}
