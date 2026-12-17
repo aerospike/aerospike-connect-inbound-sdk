@@ -5,10 +5,11 @@ SDK for building message transformer or plugins for
 
 ## Java version compatibility
 
-| SDK Version | Minimum Java Version |
-|-------------|----------------------|
-| <= 1.3.2    | 8                    |
-| 1.4.0+      | 11                   |
+| SDK Version   | Minimum Java Version |
+|---------------|----------------------|
+| <= 1.3.2      | 8                    |
+| 1.4.x         | 11                   |
+| 2.0.0+        | 17                   |
 
 ## Usage
 

@@ -16,10 +16,10 @@
 # Bundles are immutable. Bundle, tag, and Maven GAV share the same version, and
 # both kinds are annotated with the logical version from gradle.properties.
 #
-# VERSION EXAMPLES (gradle.properties version=1.4.5):
-#   1.4.5-1 -> bundle/tag/Maven 1.4.5-1, promotable from master; annotate 1.4.5
-#   1.4.5-2 -> next attempt at a new commit; annotate 1.4.5
-#   1.4.5   -> GA at the same commit as the highest -N on master; annotate 1.4.5
+# VERSION EXAMPLES (gradle.properties version=2.0.0):
+#   2.0.0-1 -> bundle/tag/Maven 2.0.0-1, promotable from master; annotate 2.0.0
+#   2.0.0-2 -> next attempt at a new commit; annotate 2.0.0
+#   2.0.0   -> GA at the same commit as the highest -N on master; annotate 2.0.0
 #
 name: Build SDK release to DEV
 
@@ -31,7 +31,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: QE X.Y.Z-N (for example, 1.4.5-1) or GA X.Y.Z (for example, 1.4.5)
+        description: QE X.Y.Z-N (for example, 2.0.0-1) or GA X.Y.Z (for example, 2.0.0)
         required: true
         type: string
 
@@ -90,7 +90,7 @@ jobs:
             release_version="$logical_version"
           else
             echo "Invalid release version: $version" >&2
-            echo "Use X.Y.Z-N for QE (for example, 1.4.5-1) or X.Y.Z for GA (for example, 1.4.5)." >&2
+            echo "Use X.Y.Z-N for QE (for example, 2.0.0-1) or X.Y.Z for GA (for example, 2.0.0)." >&2
             exit 1
           fi
 
@@ -149,9 +149,8 @@ jobs:
   build-sign-deploy:
     name: Build, sign, and deploy
     needs: release-metadata
-    uses: aerospike/shared-workflows/.github/workflows/reusable_artifacts-cicd.yaml@071324c3300969857d2aaca91f06f84bc0533d06 # main, includes shared-workflows#293
+    uses: aerospike/shared-workflows/.github/workflows/reusable_artifacts-cicd.yaml@e70390d9ebb83dec81a97242688fde451225ab72 # main, includes v5.2.0
     with:
-      gh-workflows-ref: 7c8b65df2568974435ab8b40c9e9de6eae13b3bb
       gh-artifact-directory: dist
       jf-project: connect
       jf-build-name: aerospike-connect-inbound-sdk
@@ -199,9 +198,8 @@ jobs:
     needs:
       - release-metadata
       - build-sign-deploy
-    uses: aerospike/shared-workflows/.github/workflows/reusable_create-release-bundle.yaml@071324c3300969857d2aaca91f06f84bc0533d06 # main, includes shared-workflows#293
+    uses: aerospike/shared-workflows/.github/workflows/reusable_create-release-bundle.yaml@e70390d9ebb83dec81a97242688fde451225ab72 # main, includes v5.2.0
     with:
-      gh-workflows-ref: 7c8b65df2568974435ab8b40c9e9de6eae13b3bb
       jf-project: connect
       jf-build-names: ${{ needs.build-sign-deploy.outputs.jf-build-name }}:${{ needs.build-sign-deploy.outputs.jf-build-id }}
       jf-bundle-name: aerospike-connect-inbound-sdk
@@ -243,7 +241,7 @@ jobs:
             --tag="$ANNOTATE_TAG"
 
       - name: Promote to DEV
-        uses: aerospike/shared-workflows/.github/actions/promote-release-bundle@071324c3300969857d2aaca91f06f84bc0533d06 # main, includes shared-workflows#293
+        uses: aerospike/shared-workflows/.github/actions/promote-release-bundle@e70390d9ebb83dec81a97242688fde451225ab72 # main, includes v5.2.0
         with:
           bundle-name: ${{ env.BUNDLE_NAME }}
           version: ${{ needs.release-metadata.outputs.version }}
