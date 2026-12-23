@@ -198,7 +198,7 @@ jobs:
     needs:
       - release-metadata
       - build-sign-deploy
-    uses: aerospike/shared-workflows/.github/workflows/reusable_create-release-bundle.yaml@e70390d9ebb83dec81a97242688fde451225ab72 # main, includes v5.2.0
+    uses: aerospike/shared-workflows/.github/workflows/reusable_create-release-bundle.yaml@60998f4e064a9fc7ab8396ba1f96dcf7031567a0 # main, includes v5.2.0
     with:
       jf-project: connect
       jf-build-names: ${{ needs.build-sign-deploy.outputs.jf-build-name }}:${{ needs.build-sign-deploy.outputs.jf-build-id }}
