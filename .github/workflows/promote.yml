@@ -161,7 +161,7 @@ jobs:
 
       - name: Promote to TEST
         if: steps.resolve.outputs.promote-test == 'true'
-        uses: aerospike/shared-workflows/.github/actions/promote-release-bundle@e70390d9ebb83dec81a97242688fde451225ab72 # main, includes v5.2.0
+        uses: aerospike/shared-workflows/.github/actions/promote-release-bundle@60998f4e064a9fc7ab8396ba1f96dcf7031567a0 # main, includes v5.2.0
         with:
           bundle-name: ${{ env.BUNDLE_NAME }}
           version: ${{ inputs.version }}
@@ -170,7 +170,7 @@ jobs:
 
       - name: Promote to STAGE
         if: steps.resolve.outputs.promote-stage == 'true'
-        uses: aerospike/shared-workflows/.github/actions/promote-release-bundle@e70390d9ebb83dec81a97242688fde451225ab72 # main, includes v5.2.0
+        uses: aerospike/shared-workflows/.github/actions/promote-release-bundle@60998f4e064a9fc7ab8396ba1f96dcf7031567a0 # main, includes v5.2.0
         with:
           bundle-name: ${{ env.BUNDLE_NAME }}
           version: ${{ inputs.version }}
